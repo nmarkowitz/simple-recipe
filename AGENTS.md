@@ -5,6 +5,8 @@ This repository is a Python-first scaffold for the Recipe Intelligence & Nutriti
 
 Module-level layout is tracked automatically in [ARCHITECTURE.md](ARCHITECTURE.md) (regenerated on commit when `.githooks/pre-commit` is enabled, or via `python3 tools/sync_architecture.py`). Add a one-line module docstring at the top of new Python files so the architecture table stays readable.
 
+**Agent/Codex routing:** If a feature is requested or adjusted and no file is specified, read `ARCHITECTURE.md` first to pick the right modules—avoid starting with a whole-repo search when the table is enough.
+
 - `requirements.txt`: runtime dependencies
 
 Add tests in `tests/` as the project grows. Keep one module per concern and avoid mixing UI, scraping, and persistence logic.
@@ -49,6 +51,16 @@ The block below is produced from `.cursor/rules/*.mdc` and `.cursorignore` by `t
 # Recipe Intelligence & Nutrition Engine (RINE)
 
 Read [AGENTS.md](AGENTS.md) for full commands and PR guidance.
+
+## Feature work — use `ARCHITECTURE.md` first
+
+When the user asks to **add** or **adjust** behavior but does **not** point to a specific file, path, or `@mention`:
+
+1. Open **[ARCHITECTURE.md](ARCHITECTURE.md)** and use the **Overview** plus **Python modules** table to decide which files own that concern (UI/state → `app.py`, scraping → `rine/scraper.py`, LLM extraction → `rine/parser.py`, USDA → `rine/nutrition.py`, pantry/SQLite → `rine/pantry_logic.py`, shared models → `rine/schema.py`, tests → `tests/`, tooling → `tools/`).
+2. Read and change **only** those modules (and their direct dependencies if needed). Narrow further using imports and docstrings inside those files.
+3. **Do not** begin with repo-wide search, full-tree scans, or broad “explore the codebase” passes when `ARCHITECTURE.md` is sufficient to route the request.
+
+If `ARCHITECTURE.md` is missing or clearly stale for the task, run `python3 tools/sync_architecture.py` after changing Python layout, then route from the updated table.
 
 ## Structure
 
