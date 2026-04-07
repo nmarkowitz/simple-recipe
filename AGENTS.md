@@ -21,6 +21,7 @@ Use a virtual environment and install dependencies before running the app:
 - `python -m rine.scraper`: run the demo scraper directly
 - `reflex run`: start the local Reflex UI
 - `PYTHONPYCACHEPREFIX=/tmp/pycache python3 -m compileall app.py rine`: quick syntax check
+- One-time per clone: `git config core.hooksPath .githooks` so commits keep Cursor rules mirrored into `AGENTS.md` and `.codex/cursor-rules.md` (or run `python3 tools/sync_cursor_to_codex.py` manually)
 
 ## Coding Style & Naming Conventions
 Follow standard Python conventions:
@@ -40,3 +41,41 @@ There is no git history yet, so start with short imperative commits such as `Add
 
 ## Security & Configuration
 Store secrets in environment variables, not in source. At minimum, use `OPENAI_API_KEY` and `USDA_API_KEY`. Never send raw HTML to the LLM; only pass extracted text content from the scraper.
+
+## Cursor rules (synced for Codex)
+
+The block below is produced from `.cursor/rules/*.mdc` and `.cursorignore` by `tools/sync_cursor_to_codex.py` (via `.githooks/pre-commit` when enabled). Edit the Cursor sources, not the generated text.
+
+<!-- codex-sync:cursor-rules:begin -->
+### `rine.mdc`
+
+# Recipe Intelligence & Nutrition Engine (RINE)
+
+Read [AGENTS.md](AGENTS.md) for full commands and PR guidance.
+
+## Structure
+
+- Application code lives in `rine/`; Reflex entry is root `app.py`.
+- Separate concerns: UI in app/state, scraping in `rine/scraper.py`, LLM parsing in `rine/parser.py`, USDA in `rine/nutrition.py`, pantry/SQLite in `rine/pantry_logic.py`, models in `rine/schema.py`.
+- Add tests under `tests/` as `test_<module>.py`; mock OpenAI and USDA in tests.
+
+## Python style
+
+- 4-space indent, type hints on public APIs, `snake_case` / `PascalCase` for models and state.
+- Fail loudly on bad external responses; keep scraper selectors and LLM prompts explicit and auditable.
+
+## Security
+
+- Secrets only via env vars (e.g. `OPENAI_API_KEY`, `USDA_API_KEY`). Never send raw HTML to the LLM—only scraper-extracted text.
+
+### `.cursorignore`
+
+```
+# Keep indexing focused; mirrors common .gitignore entries
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+```
+<!-- codex-sync:cursor-rules:end -->
