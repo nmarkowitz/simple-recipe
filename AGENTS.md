@@ -1,13 +1,10 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-This repository is a Python-first scaffold for the Recipe Intelligence & Nutrition Engine. Keep application code in `rine/` and use the root [app.py](/Users/noahmarkowitz/Desktop/new_project/app.py) as the Reflex entry point.
+This repository is a Python-first scaffold for the Recipe Intelligence & Nutrition Engine. Keep application code in `rine/` and use the root [app.py](app.py) as the Reflex entry point.
 
-- `rine/schema.py`: Pydantic models for recipes and ingredients
-- `rine/scraper.py`: SeleniumBase scraping logic and site selectors
-- `rine/parser.py`: LLM-backed structured extraction
-- `rine/nutrition.py`: USDA FoodData Central integration
-- `rine/pantry_logic.py`: SQLite schema and pantry matching queries
+Module-level layout is tracked automatically in [ARCHITECTURE.md](ARCHITECTURE.md) (regenerated on commit when `.githooks/pre-commit` is enabled, or via `python3 tools/sync_architecture.py`). Add a one-line module docstring at the top of new Python files so the architecture table stays readable.
+
 - `requirements.txt`: runtime dependencies
 
 Add tests in `tests/` as the project grows. Keep one module per concern and avoid mixing UI, scraping, and persistence logic.
@@ -21,7 +18,7 @@ Use a virtual environment and install dependencies before running the app:
 - `python -m rine.scraper`: run the demo scraper directly
 - `reflex run`: start the local Reflex UI
 - `PYTHONPYCACHEPREFIX=/tmp/pycache python3 -m compileall app.py rine`: quick syntax check
-- One-time per clone: `git config core.hooksPath .githooks` so commits keep Cursor rules mirrored into `AGENTS.md` and `.codex/cursor-rules.md` (or run `python3 tools/sync_cursor_to_codex.py` manually)
+- One-time per clone: `git config core.hooksPath .githooks` so commits refresh [ARCHITECTURE.md](ARCHITECTURE.md), mirror Cursor rules into `AGENTS.md` and `.codex/cursor-rules.md`, or run `python3 tools/sync_architecture.py` / `python3 tools/sync_cursor_to_codex.py` manually
 
 ## Coding Style & Naming Conventions
 Follow standard Python conventions:

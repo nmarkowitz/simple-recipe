@@ -1,9 +1,11 @@
 #!/bin/sh
-# Sync Cursor rules into Codex-visible files and re-stage them if updated.
+# Refresh architecture index, sync Cursor rules into Codex-visible files, re-stage outputs.
 set -e
 ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT" || exit 1
 
+python3 tools/sync_architecture.py
 python3 tools/sync_cursor_to_codex.py
 
-git diff --quiet -- AGENTS.md .codex/cursor-rules.md || git add AGENTS.md .codex/cursor-rules.md
+git diff --quiet -- ARCHITECTURE.md AGENTS.md .codex/cursor-rules.md || \
+  git add ARCHITECTURE.md AGENTS.md .codex/cursor-rules.md
