@@ -1,0 +1,5 @@
+openai>=1.30.0
+pydantic>=2.7.0
+reflex>=0.5.10
+requests>=2.31.0
+seleniumbase>=4.28.0

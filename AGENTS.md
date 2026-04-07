@@ -1,0 +1,42 @@
+# Repository Guidelines
+
+## Project Structure & Module Organization
+This repository is a Python-first scaffold for the Recipe Intelligence & Nutrition Engine. Keep application code in `rine/` and use the root [app.py](/Users/noahmarkowitz/Desktop/new_project/app.py) as the Reflex entry point.
+
+- `rine/schema.py`: Pydantic models for recipes and ingredients
+- `rine/scraper.py`: SeleniumBase scraping logic and site selectors
+- `rine/parser.py`: LLM-backed structured extraction
+- `rine/nutrition.py`: USDA FoodData Central integration
+- `rine/pantry_logic.py`: SQLite schema and pantry matching queries
+- `requirements.txt`: runtime dependencies
+
+Add tests in `tests/` as the project grows. Keep one module per concern and avoid mixing UI, scraping, and persistence logic.
+
+## Build, Test, and Development Commands
+Use a virtual environment and install dependencies before running the app:
+
+- `python3 -m venv .venv && source .venv/bin/activate`: create and activate a local environment
+- `pip install -r requirements.txt`: install Python packages
+- `python -m seleniumbase install playwright`: install the browser driver used by the scraper
+- `python -m rine.scraper`: run the demo scraper directly
+- `reflex run`: start the local Reflex UI
+- `PYTHONPYCACHEPREFIX=/tmp/pycache python3 -m compileall app.py rine`: quick syntax check
+
+## Coding Style & Naming Conventions
+Follow standard Python conventions:
+
+- Use 4-space indentation
+- Prefer type hints on public functions
+- Use `snake_case` for functions, variables, and module names
+- Use `PascalCase` for Pydantic models and state classes
+
+Keep functions focused and fail loudly on invalid external responses. When adding selectors or prompts, keep them explicit and easy to audit for token usage.
+
+## Testing Guidelines
+Use `pytest` when tests are added. Name files `test_<module>.py` and keep fixtures small and local. Prioritize coverage for scraper fallback behavior, pantry SQL matching, and LLM-output validation. Mock external services such as OpenAI and USDA instead of calling them in tests.
+
+## Commit & Pull Request Guidelines
+There is no git history yet, so start with short imperative commits such as `Add USDA lookup helper` or `Wire pantry tab to SQLite`. Pull requests should include a brief summary, test notes, any new environment variables, and screenshots when the Reflex UI changes.
+
+## Security & Configuration
+Store secrets in environment variables, not in source. At minimum, use `OPENAI_API_KEY` and `USDA_API_KEY`. Never send raw HTML to the LLM; only pass extracted text content from the scraper.
