@@ -20,6 +20,7 @@ Use a virtual environment and install dependencies before running the app:
 - `python -m rine.scraper`: run the demo scraper directly
 - `reflex run`: start the local Reflex UI
 - `PYTHONPYCACHEPREFIX=/tmp/pycache python3 -m compileall app.py rine`: quick syntax check
+- `python3 tools/watch_architecture.py`: watch for file changes and refresh `ARCHITECTURE.md`
 - One-time per clone: `git config core.hooksPath .githooks` so commits refresh [ARCHITECTURE.md](ARCHITECTURE.md), mirror Cursor rules into `AGENTS.md` and `.codex/cursor-rules.md`, or run `python3 tools/sync_architecture.py` / `python3 tools/sync_cursor_to_codex.py` manually
 
 ## Coding Style & Naming Conventions

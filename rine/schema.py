@@ -1,3 +1,5 @@
+"""Pydantic schemas for recipe, ingredient, and nutrition payloads."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -38,4 +40,3 @@ class Recipe(BaseModel):
             "ingredients_json": [ingredient.model_dump() for ingredient in self.ingredients_list],
             "nutrition_summary": self.nutrition_summary.model_dump(),
         }
-

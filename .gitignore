@@ -1,4 +1,9 @@
+*.db
+.states
+assets/external/
+.web
 .venv/
+downloaded_files/
 __pycache__/
 *.py[cod]
 *.pyo

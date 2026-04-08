@@ -1,13 +1,19 @@
+"""LLM prompt construction and ingredient schema validation."""
+
 from __future__ import annotations
 
 import json
 import os
 from textwrap import dedent
 
+from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import ValidationError
 
 from rine.schema import Ingredient
+
+
+load_dotenv()
 
 
 FEW_SHOT_EXAMPLES = dedent(
@@ -82,4 +88,3 @@ def parse_ingredients_with_llm(
         return [Ingredient.model_validate(item) for item in payload]
     except ValidationError as exc:
         raise ValueError("LLM output did not match the Ingredient schema.") from exc
-

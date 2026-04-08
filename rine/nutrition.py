@@ -1,10 +1,15 @@
+"""USDA FoodData Central lookups and nutrition normalization placeholders."""
+
 from __future__ import annotations
 
 import os
 from typing import Any
 
 import requests
+from dotenv import load_dotenv
 
+
+load_dotenv()
 
 USDA_SEARCH_URL = "https://api.nal.usda.gov/fdc/v1/foods/search"
 MACRO_IDS = {
@@ -60,4 +65,3 @@ def normalize_to_grams(quantity: float | None, unit: str | None, ingredient_name
     # - volume units -> convert via ingredient density tables
     _ = (quantity, unit, ingredient_name)
     return None
-

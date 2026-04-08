@@ -1,7 +1,11 @@
+"""SQLite schema helpers and pantry-to-recipe matching queries."""
+
 from __future__ import annotations
 
 import sqlite3
 from pathlib import Path
+
+from rine.schema import Recipe
 
 
 DEFAULT_DB_PATH = Path("data/rine.db")
@@ -63,6 +67,56 @@ def list_pantry_items(db_path: str | Path = DEFAULT_DB_PATH) -> list[str]:
             "SELECT ingredient_name FROM user_pantry ORDER BY ingredient_name ASC"
         ).fetchall()
         return [row["ingredient_name"] for row in rows]
+
+
+def save_recipe(recipe: Recipe, db_path: str | Path = DEFAULT_DB_PATH) -> int:
+    with get_connection(db_path) as conn:
+        existing = conn.execute(
+            "SELECT id FROM recipes WHERE source_url = ?",
+            (str(recipe.source_url),),
+        ).fetchone()
+
+        if existing:
+            recipe_id = int(existing["id"])
+            conn.execute(
+                "UPDATE recipes SET title = ? WHERE id = ?",
+                (recipe.title, recipe_id),
+            )
+            conn.execute(
+                "DELETE FROM recipe_ingredients WHERE recipe_id = ?",
+                (recipe_id,),
+            )
+        else:
+            cursor = conn.execute(
+                "INSERT INTO recipes (title, source_url) VALUES (?, ?)",
+                (recipe.title, str(recipe.source_url)),
+            )
+            recipe_id = int(cursor.lastrowid)
+
+        conn.executemany(
+            """
+            INSERT INTO recipe_ingredients (recipe_id, ingredient_name, quantity, unit, usda_id)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            [
+                (
+                    recipe_id,
+                    ingredient.name.strip().lower(),
+                    ingredient.quantity,
+                    ingredient.unit,
+                    ingredient.usda_id,
+                )
+                for ingredient in recipe.ingredients_list
+            ],
+        )
+        conn.commit()
+        return recipe_id
+
+
+def count_saved_recipes(db_path: str | Path = DEFAULT_DB_PATH) -> int:
+    with get_connection(db_path) as conn:
+        row = conn.execute("SELECT COUNT(*) AS total FROM recipes").fetchone()
+        return int(row["total"]) if row else 0
 
 
 def find_pantry_match_recipes(
